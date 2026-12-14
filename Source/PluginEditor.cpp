@@ -1243,7 +1243,7 @@ TheOneEditor::TheOneEditor (TheOneProcessor& p) : AudioProcessorEditor (&p), pro
     setResizable (true, true);
     setResizeLimits (880, 352, 3400, 1360);
     getConstrainer()->setFixedAspectRatio ((double) kW / (double) kTotalH);
-    setSize (1200, 1200 * kTotalH / kW);
+    setSize (1200, 550 * kTotalH / kW);
 }
 
 TheOneEditor::~TheOneEditor() { anim.stopTimer(); }
