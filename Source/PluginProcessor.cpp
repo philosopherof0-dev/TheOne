@@ -569,7 +569,7 @@ void TheOneProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi
         float* uL = up.getChannelPointer (0);
         float* uR = up.getChannelPointer (1);
         constexpr float k = 6.8f;   // Knack SOFT/HARD in der Mitte
-        auto sh = [] (float x) { const float ax = std::fabs (x); return x / std::pow (1.0f + std::pow (ax, k), 1.0f / k); };
+        auto sh = [k] (float x) { const float ax = std::fabs (x); return x / std::pow (1.0f + std::pow (ax, k), 1.0f / k); };
         for (int i = 0; i < nUp; ++i)
         {
             const float d = clipS.getNextValue();
